@@ -1,2 +1,12 @@
+Repo github : https://github.com/anahura/billard_mathematique
+
 Deux méthodes ont été repérées pour procéder au calcul : méthode "mathématique" avec intersection de droites et déduction de nouvelles droites d'équation et méthode "physique" avec vecteur quantité de mouvement qui va changer de direction à chaque collision
 On va procéder à la méthode plus physique : 
+création d'un vecteur incident initial (normalisé car la vitesse n'importe pas étant donné que notre espace des phases sera (s,gamma) et ne dépend pas du mouvement continue de la balle)
+on "regarde" sur quel mur le vecteur arrive (on trace la droite d'équation et on élimine les résultats) puis on calcule le nouvel angle de reflexion (formule implicant le vecteur normal et tangent à l'angle)
+
+La première difficulté consiste en déterminer avec quel mur la particule va rentrer en collision en ne se servant pas de direction (dx, dy) du vecteur car on évite les coordonnées x et y -> il faut se servir des coordonnées de birkhoff (on se sert de la quasi conservation de gamma à pi/2 près dans le billard rectangulaire)
+
+au final la notion de temps de parcours peut être utilisée (pour déterminer avec quel mur la particule peut rentrer en contact) cependant ce temps ne joue pas de role en tant que tel et n'affecte pas la section de poincarré
+
+on initialise par la suite plusieurs conditions initiales afin de mieux se représenter l'espace des phases, l'approche physique est pour l'instant assez simple mais sera bien plus compliquée par la suite, à la prochaine séance on passera à une approche bien plus mathématique (intersection de droites d'équations et paramétrisation pour le billard circulaire)
