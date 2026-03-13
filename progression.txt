@@ -1,0 +1,2 @@
+Deux méthodes ont été repérées pour procéder au calcul : méthode "mathématique" avec intersection de droites et déduction de nouvelles droites d'équation et méthode "physique" avec vecteur quantité de mouvement qui va changer de direction à chaque collision
+On va procéder à la méthode plus physique : 
