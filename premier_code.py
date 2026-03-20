@@ -1,5 +1,6 @@
 import numpy as np
 import matplotlib.pyplot as plt
+import matplotlib.widgets.slider as slider
 
 a=2
 b=3 #paramètres du billard rectangulaire
@@ -78,6 +79,7 @@ def coordonnees_birkhoff(pos, mur):
     return s, tangente
 
 def trajectoire(pos_initiale, direction_initiale, n_rebonds):
+
     pos = np.array(pos_initiale, dtype=float)
     direction = normalise(np.array(direction_initiale, dtype=float))
     traj = [pos.copy()]
@@ -105,12 +107,15 @@ direction_initiale = np.array([1, np.pi/np.sqrt(2)]) #on prend une pente irratio
 n_rebonds = 500
 traj, espace_phases = trajectoire(pos_initiale, direction_initiale, n_rebonds)
 
+
+#on va simuler plusieurs trajectoires pour mieux visualiser l'espace des phases
 for _ in range(10):
     pos_initiale = np.random.rand(2) * [a, b]
     direction_initiale = np.random.rand(2) - 0.5
     traj_temp, espace_phases_temp = trajectoire(pos_initiale, direction_initiale, n_rebonds)
     traj = np.vstack((traj, traj_temp))
     espace_phases = np.vstack((espace_phases, espace_phases_temp))
+
 # Afficher l'espace des phases
 plt.figure(figsize=(10, 5))
 
