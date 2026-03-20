@@ -10,3 +10,21 @@ La première difficulté consiste en déterminer avec quel mur la particule va r
 au final la notion de temps de parcours peut être utilisée (pour déterminer avec quel mur la particule peut rentrer en contact) cependant ce temps ne joue pas de role en tant que tel et n'affecte pas la section de poincarré
 
 on initialise par la suite plusieurs conditions initiales afin de mieux se représenter l'espace des phases, l'approche physique est pour l'instant assez simple mais sera bien plus compliquée par la suite, à la prochaine séance on passera à une approche bien plus mathématique (intersection de droites d'équations et paramétrisation pour le billard circulaire)
+
+
+----------------
+
+SÉANCE 2
+
+Le mieux à faire est un code assez généralisable, pas spécifique au billard reactangulaire, ainsi la fonction mur suivant n'a pas vraiment de sens.
+On peut simuler la trajectoire de la balle par une fonction mathématique et voir les points d'intersection. La fonction mur suivant n'est en soit pas un problème car elle s'occupe bien de calculer également la nouvelle position.
+Le problème se situe dans la fonction reflexion, elle est trop spécifique au billard rectangulaire -> introduisons la notion de tangente et de vitesse incidente et sortante, le nouveau vecteur vitesse sera ainsi v' = v - 2 (v x N) où N est le vecteur normal (vers l'intérieur) unitaire
+
+Finalement je repars sur un nouveau code pour essayer de généraliser le script au maximum, pour cela on initialise des classes qui pourront être réutilisées (volonté d'utiliser abc abstract mais strictement inutile dans le cadre d'un seul script python), une classe pour un segment de droite et une classe pour un arc de cercle, avec ceci on pourra construire tous nos futurs billards (l'elliptique sera un peu différent mais pas méchant car il faut juste diviser x^2 par A et y^2 par b dans notre équation du cycle)
+
+Dans chaque classe de mur (segment et cercle) on va définir ce que c'est qu'une intersection avec ce mur, la tangente, la normale, et l'abscisse curviligne s (pour l'espace des phases)
+
+ensuite on crée différentes fonctions associées à la physique derrière la simulation (reflexion, prochain mur qu'on va toucher, la trajectoire) ainsi que des fonctions permettant de créer nos billards ainsi qu'un simulateur à la fin.
+Ces fonctions sont vides pour l'instant (pass), on va s'ocupper de les créer pleinement à la prochaine séance.
+
+Avec une telle approche on va pouvoir créer nos billards composites (billard tronqué ou de sinai) ou même des billards pseudo-aléatoire (condition de nos croisement des murs et billard fermé). La généralisation avec des classes va nous permettre d'aller beaucoup plus vite par la suite
